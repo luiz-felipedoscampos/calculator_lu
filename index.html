@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora e Conversor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Calculadora e Conversor</h1>
+  <main>
+    <section>
+      <h2>Calculadora</h2>
+      <div class="tela">
+        <small id="conta"></small>
+        <output id="visor">0</output>
+      </div>
+      <div id="teclas">
+        <button type="button" class="op">C</button>
+        <button type="button" class="op">⌫</button>
+        <button type="button" class="op">÷</button>
+        <button type="button" class="op">×</button>
+        <button type="button">7</button>
+        <button type="button">8</button>
+        <button type="button">9</button>
+        <button type="button" class="op">-</button>
+        <button type="button">4</button>
+        <button type="button">5</button>
+        <button type="button">6</button>
+        <button type="button" class="op">+</button>
+        <button type="button">1</button>
+        <button type="button">2</button>
+        <button type="button">3</button>
+        <button type="button" class="igual">=</button>
+        <button type="button" class="zero">0</button>
+        <button type="button">,</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Conversor</h2>
+      <label>Categoria <select id="categoria"></select></label>
+      <label>Valor <input id="valor" type="number" step="any" value="1"></label>
+      <label>De <select id="de"></select></label>
+      <label>Para <select id="para"></select></label>
+      <p id="resultado" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer>Feito por Luiz Felipe</footer>
+  <script src="logica.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
