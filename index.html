@@ -3,54 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calculadora do Lu</title>
+  <title>Calculadora e Conversor</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <section class="aparelho" aria-labelledby="t-calc">
-      <h1 id="t-calc">Calculadora do Lu</h1>
-      <div class="tela">
-        <small id="conta"></small>
-        <output id="visor">0</output>
-      </div>
-      <div id="teclas">
-        <button type="button" class="op">C</button>
-        <button type="button" class="op">⌫</button>
-        <button type="button" class="op">÷</button>
-        <button type="button" class="op">×</button>
-        <button type="button">7</button>
-        <button type="button">8</button>
-        <button type="button">9</button>
-        <button type="button" class="op">-</button>
-        <button type="button">4</button>
-        <button type="button">5</button>
-        <button type="button">6</button>
-        <button type="button" class="op">+</button>
-        <button type="button">1</button>
-        <button type="button">2</button>
-        <button type="button">3</button>
-        <button type="button" class="igual">=</button>
-        <button type="button" class="zero">0</button>
-        <button type="button">,</button>
-      </div>
-    </section>
+  <div class="caixa">
+    <h1>Calculadora</h1>
+    <input type="number" id="numero1" placeholder="Primeiro número">
+    <input type="number" id="numero2" placeholder="Segundo número">
+    <div class="botoes">
+      <button onclick="calcular('+')">+</button>
+      <button onclick="calcular('-')">-</button>
+      <button onclick="calcular('*')">x</button>
+      <button onclick="calcular('/')">÷</button>
+    </div>
+    <p id="resultado">Resultado:</p>
+  </div>
 
-    <section class="ficha" aria-labelledby="t-conv">
-      <h2 id="t-conv">Conversor de unidades</h2>
-      <label class="categoria">O que você quer converter? <select id="categoria"></select></label>
-      <div class="linha">
-        <input id="valor" type="number" step="any" value="1" aria-label="Valor">
-        <select id="de" aria-label="De"></select>
-      </div>
-      <p class="meio">é o mesmo que</p>
-      <div class="linha">
-        <output id="resultado" aria-live="polite"></output>
-        <select id="para" aria-label="Para"></select>
-      </div>
-    </section>
-  </main>
-  <script src="logica.js"></script>
+  <div class="caixa">
+    <h1>Conversor</h1>
+    <input type="number" id="valor" placeholder="Digite o valor">
+    <select id="tipo">
+      <option value="temperatura">Celsius para Fahrenheit</option>
+      <option value="distancia">Quilômetros para metros</option>
+      <option value="peso">Quilos para gramas</option>
+    </select>
+    <button onclick="converter()">Converter</button>
+    <p id="convertido">Resultado:</p>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

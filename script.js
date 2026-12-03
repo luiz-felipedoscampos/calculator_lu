@@ -1,104 +1,55 @@
-const $ = (id) => document.getElementById(id);
+function calcular(operacao) {
+  var texto1 = document.getElementById("numero1").value;
+  var texto2 = document.getElementById("numero2").value;
+  var saida = document.getElementById("resultado");
 
-// ---------- Calculadora ----------
-let atual = '0';
-let anterior = null;
-let operador = null;
-let novoNumero = false;
-
-function mostrar() {
-  $('visor').textContent = atual.replace('.', ',');
-  $('conta').textContent = operador ? `${String(anterior).replace('.', ',')} ${operador}` : '';
-}
-
-function limpar() {
-  atual = '0';
-  anterior = null;
-  operador = null;
-  novoNumero = false;
-}
-
-function digitar(tecla) {
-  if (atual === 'Erro') limpar();
-  if (novoNumero) {
-    atual = '0';
-    novoNumero = false;
-  }
-  if (tecla === ',') {
-    if (!atual.includes('.')) atual += '.';
-  } else if (atual.length < 15) {
-    atual = atual === '0' ? tecla : atual + tecla;
-  }
-}
-
-function resolver() {
-  if (!operador) return;
-  const resultado = calcular(anterior, operador, Number(atual));
-  limpar();
-  atual = resultado === null ? 'Erro' : String(resultado);
-  novoNumero = true;
-}
-
-function escolherOperador(novo) {
-  if (atual === 'Erro') return;
-  if (operador && !novoNumero) resolver();
-  if (atual === 'Erro') return;
-  anterior = Number(atual);
-  operador = novo;
-  novoNumero = true;
-}
-
-function apertar(tecla) {
-  if (tecla === 'C') limpar();
-  else if (tecla === '⌫') {
-    if (!novoNumero) atual = atual.slice(0, -1) || '0';
-    if (atual === '-' || atual === 'Erro') atual = '0';
-  } else if (tecla === '=') resolver();
-  else if ('+-×÷'.includes(tecla)) escolherOperador(tecla);
-  else digitar(tecla);
-  mostrar();
-}
-
-document.querySelectorAll('#teclas button').forEach((botao) => {
-  botao.addEventListener('click', () => apertar(botao.textContent));
-});
-
-// Também funciona pelo teclado do computador
-const ATALHOS = { Enter: '=', Backspace: '⌫', Escape: 'C', '*': '×', '/': '÷', '.': ',' };
-document.addEventListener('keydown', (e) => {
-  if (e.target.matches('input, select, button') || e.ctrlKey || e.metaKey) return;
-  const tecla = ATALHOS[e.key] || e.key;
-  if (/^[0-9,+\-×÷=C⌫]$/.test(tecla)) {
-    e.preventDefault();
-    apertar(tecla);
-  }
-});
-
-// ---------- Conversor ----------
-function preencher(select, opcoes) {
-  select.innerHTML = opcoes.map((o) => `<option>${o}</option>`).join('');
-}
-
-function atualizarConversao() {
-  const texto = $('valor').value;
-  if (texto === '') {
-    $('resultado').textContent = '';
+  if (texto1 === "" || texto2 === "") {
+    saida.textContent = "Preencha os dois números.";
     return;
   }
-  const r = converter($('categoria').value, Number(texto), $('de').value, $('para').value);
-  $('resultado').textContent = r.toLocaleString('pt-BR', { maximumFractionDigits: 8 });
+
+  var numero1 = Number(texto1);
+  var numero2 = Number(texto2);
+  var resultado;
+
+  if (operacao === "+") {
+    resultado = numero1 + numero2;
+  } else if (operacao === "-") {
+    resultado = numero1 - numero2;
+  } else if (operacao === "*") {
+    resultado = numero1 * numero2;
+  } else if (numero2 === 0) {
+    saida.textContent = "Não dá para dividir por zero.";
+    return;
+  } else {
+    resultado = numero1 / numero2;
+  }
+
+  saida.textContent = "Resultado: " + formatar(resultado);
 }
 
-function trocarCategoria() {
-  const unidades = Object.keys(UNIDADES[$('categoria').value]);
-  preencher($('de'), unidades);
-  preencher($('para'), unidades);
-  $('para').selectedIndex = 1;
-  atualizarConversao();
+function converter() {
+  var texto = document.getElementById("valor").value;
+  var tipo = document.getElementById("tipo").value;
+  var saida = document.getElementById("convertido");
+
+  if (texto === "") {
+    saida.textContent = "Digite um valor.";
+    return;
+  }
+
+  var valor = Number(texto);
+
+  if (tipo === "temperatura") {
+    saida.textContent = "Resultado: " + formatar(valor * 9 / 5 + 32) + " °F";
+  } else if (tipo === "distancia") {
+    saida.textContent = "Resultado: " + formatar(valor * 1000) + " m";
+  } else {
+    saida.textContent = "Resultado: " + formatar(valor * 1000) + " g";
+  }
 }
 
-preencher($('categoria'), Object.keys(UNIDADES));
-$('categoria').addEventListener('change', trocarCategoria);
-['valor', 'de', 'para'].forEach((id) => $(id).addEventListener('input', atualizarConversao));
-trocarCategoria();
-mostrar();
+// mostra o número no padrão brasileiro (com vírgula)
+function formatar(numero) {
+  return numero.toLocaleString("pt-BR", { maximumFractionDigits: 6 });
+}

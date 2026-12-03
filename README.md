@@ -1,32 +1,15 @@
 # Calculadora e Conversor
 
-🔗 **[Ver o site](https://calculator-lu.vercel.app)**
+Meu projeto de calculadora com um conversor simples, feito com HTML, CSS e JavaScript.
 
-Site com calculadora e conversor de unidades, feito com HTML, CSS e JavaScript puro.
+Site: https://calculator-lu.vercel.app
 
-## Funcionalidades
+## O que faz
 
-- Soma, subtração, multiplicação e divisão, com aviso de erro na divisão por zero
-- Uso por clique ou pelo teclado
-- Conversão de comprimento, peso, armazenamento (base 1024) e temperatura
-- Layout que se adapta ao celular
+- Soma, subtrai, multiplica e divide dois números
+- Converte Celsius para Fahrenheit, quilômetros para metros e quilos para gramas
+- Avisa quando falta um número ou quando a divisão é por zero
 
 ## Como rodar
 
 Abra o arquivo `index.html` no navegador.
-
-## Testes
-
-```bash
-node --test
-```
-
-## Estrutura
-
-| Arquivo | Conteúdo |
-|---|---|
-| `index.html` | Estrutura da página |
-| `style.css` | Visual |
-| `script.js` | Interação com a tela |
-| `logica.js` | Regras de cálculo e conversão |
-| `logica.test.js` | Testes automáticos |
