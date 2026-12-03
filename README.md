@@ -1,5 +1,7 @@
 # Calculadora e Conversor
 
+🔗 **[Ver o site](https://calculator-lu.vercel.app)**
+
 Site com calculadora e conversor de unidades, feito com HTML, CSS e JavaScript puro.
 
 ## Funcionalidades
