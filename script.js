@@ -82,11 +82,11 @@ function preencher(select, opcoes) {
 function atualizarConversao() {
   const texto = $('valor').value;
   if (texto === '') {
-    $('resultado').textContent = '—';
+    $('resultado').textContent = '';
     return;
   }
   const r = converter($('categoria').value, Number(texto), $('de').value, $('para').value);
-  $('resultado').textContent = `${r.toLocaleString('pt-BR', { maximumFractionDigits: 8 })} (${$('para').value})`;
+  $('resultado').textContent = r.toLocaleString('pt-BR', { maximumFractionDigits: 8 });
 }
 
 function trocarCategoria() {

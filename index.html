@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calculadora e Conversor</title>
+  <title>Calculadora do Lu</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Calculadora e Conversor</h1>
   <main>
-    <section>
-      <h2>Calculadora</h2>
+    <section class="aparelho" aria-labelledby="t-calc">
+      <h1 id="t-calc">Calculadora do Lu</h1>
       <div class="tela">
         <small id="conta"></small>
         <output id="visor">0</output>
@@ -37,16 +36,20 @@
       </div>
     </section>
 
-    <section>
-      <h2>Conversor</h2>
-      <label>Categoria <select id="categoria"></select></label>
-      <label>Valor <input id="valor" type="number" step="any" value="1"></label>
-      <label>De <select id="de"></select></label>
-      <label>Para <select id="para"></select></label>
-      <p id="resultado" aria-live="polite"></p>
+    <section class="ficha" aria-labelledby="t-conv">
+      <h2 id="t-conv">Conversor de unidades</h2>
+      <label class="categoria">O que você quer converter? <select id="categoria"></select></label>
+      <div class="linha">
+        <input id="valor" type="number" step="any" value="1" aria-label="Valor">
+        <select id="de" aria-label="De"></select>
+      </div>
+      <p class="meio">é o mesmo que</p>
+      <div class="linha">
+        <output id="resultado" aria-live="polite"></output>
+        <select id="para" aria-label="Para"></select>
+      </div>
     </section>
   </main>
-  <footer>Feito por Luiz Felipe</footer>
   <script src="logica.js"></script>
   <script src="script.js"></script>
 </body>
